@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCTU Attendance</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:20px;">
+<h2>GCTU Attendance</h2>
+<p id="status">Getting your location...</p>
+
+<form id="form" method="POST" action="/checkin">
+  <input name="index_no" placeholder="Index Number" required style="padding:12px;width:90%;margin:10px;"><br>
+  <input name="password" type="password" placeholder="Password" required style="padding:12px;width:90%;margin:10px;"><br>
+  <input type="hidden" name="lat" id="lat">
+  <input type="hidden" name="lng" id="lng">
+  <button style="padding:15px 30px;background:#0b3d91;color:white;border:none;border-radius:10px;">Mark me present</button>
+</form>
+
+<script>
+navigator.geolocation.getCurrentPosition((pos) => {
+  document.getElementById("lat").value = pos.coords.latitude;
+  document.getElementById("lng").value = pos.coords.longitude;
+  document.getElementById("status").innerText = "Location found ✅ You can check in now";
+}, (err) => {
+  document.getElementById("status").innerText = "Please allow location to check in ❌";
+}, {enableHighAccuracy: true, timeout: 10000});
+</script>
+</body>
+</html>
